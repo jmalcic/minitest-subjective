@@ -21,9 +21,44 @@ module Minitest
           io.puts coverage_headline_for(result)
           io.puts result.to_s unless result.covered?
         end
+
+        report_loaded_untested
+        report_not_loaded
       end
 
       private
+
+      def report_loaded_untested
+        return if loaded_untested_paths.empty?
+
+        io.puts
+        io.puts colors.format(:gray) { "Loaded but not tested (#{loaded_untested_paths.size}):" }
+        loaded_untested_paths.each do |file|
+          io.puts "  #{file.relative_path_from(Pathname.pwd)}"
+        end
+      end
+
+      def report_not_loaded
+        return if paths_not_loaded.empty?
+
+        io.puts
+        io.puts colors.format(:gray) { "Not loaded by tests (#{paths_not_loaded.size}):" }
+        paths_not_loaded.each do |file|
+          io.puts "  #{file.relative_path_from(Pathname.pwd)}"
+        end
+      end
+
+      def tested_paths
+        Pathname.glob(results.values.filter_map(&:path))
+      end
+
+      def loaded_untested_paths
+        Subjective.covered_project_files - tested_paths
+      end
+
+      def paths_not_loaded
+        Subjective.all_source_files - Subjective.covered_project_files
+      end
 
       def coverage_headline_for(result)
         colors.format result.covered? ? :green : :red do

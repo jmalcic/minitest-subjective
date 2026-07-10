@@ -4,6 +4,67 @@ require 'test_helper'
 
 module Minitest
   class SubjectiveTest < Minitest::Test
+    module Paths
+      module Tests
+        include Declarative
+
+        test 'source paths auto-detects conventional directories' do
+          Dir.stub :exist?, -> { _1.end_with?('/lib') } do
+            assert_equal [Pathname.pwd.join('lib')], Subjective.source_paths
+          end
+        end
+
+        test 'source paths can be configured' do
+          Pathname.mktmpdir do |dir|
+            dir.join('custom/path').mkpath
+            Subjective.source_paths = [dir.join('custom/path').to_s]
+
+            assert_equal [dir.join('custom/path')], Subjective.source_paths
+          end
+        end
+
+        test 'covered project files returns project files from coverage result' do
+          Pathname.mktmpdir do |dir|
+            dir.join('foo.rb').write('')
+            dir.join('bar.rb').write('')
+            @mock.expect :running?, true
+            @mock.expect :peek_result,
+                         { dir.join('foo.rb').to_s => { lines: [1] }, dir.join('bar.rb').to_s => { lines: [2] } }
+
+            Subjective.source_paths = [dir.to_s]
+
+            Subjective.stub :coverage, @mock do
+              assert_equal ['/project/lib/foo.rb'], Subjective.covered_project_files
+            end
+
+            assert_equal [dir / 'bar.rb', dir / 'foo.rb'], Subjective.all_source_files
+          end
+
+          assert_mock @mock
+        end
+
+        test 'covered project files empty when coverage is not running' do
+          @mock.expect :running?, false
+
+          Subjective.stub :coverage, @mock do
+            assert_predicate Subjective.covered_project_files, :empty?
+          end
+
+          assert_mock @mock
+        end
+
+        test 'all source files globs ruby files under source paths' do
+          Pathname.mktmpdir do |dir|
+            dir.join('foo.rb').write('')
+            dir.join('bar.rb').write('')
+            Subjective.source_paths = [dir]
+
+            assert_equal [dir / 'bar.rb', dir / 'foo.rb'], Subjective.all_source_files
+          end
+        end
+      end
+    end
+
     class TestFake < Test
     end
 
@@ -20,6 +81,7 @@ module Minitest
     teardown do
       Subjective.load_results = {}
       Subjective.baselines = {}
+      Subjective.source_paths = nil
     end
 
     test 'has a version number' do
@@ -104,8 +166,7 @@ module Minitest
       Subjective.stub :coverage, @mock do
         Subjective.record_baseline_for TestFake
 
-        assert_equal Subjective::FileResult.from_result(__FILE__, lines: [6, 13]),
-                     Subjective.coverage_for(Fake)
+        assert_equal Subjective::FileResult.from_result(__FILE__, lines: [6, 13]), Subjective.coverage_for(Fake)
       end
     end
   end
