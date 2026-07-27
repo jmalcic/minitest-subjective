@@ -15,11 +15,34 @@ module Minitest # :nodoc:
         end
       end
     end
+
+    def configure_resultset_with(options)
+      return unless (value = options.dig(:subjective, :resultset))
+
+      Subjective.output_resultset = true
+      Subjective.resultset_path = value if value.is_a?(String)
+    end
+
+    def record_loaded_runnables
+      Runnable.runnables
+              .reject { |runnable| [Minitest::Test, Minitest::Spec].include?(runnable) }
+              .each { |runnable| Subjective.record_load_for(runnable) }
+    end
+
+    def prepend_targets
+      Subjective::ResultExtensions.prepend_target
+      Subjective::TestExtensions.prepend_target
+    end
   end
 
   def self.plugin_subjective_options(opts, options)
     opts.on '--subjective', 'Collect focused coverage for the test subjects.' do
       options[:subjective] ||= {}
+    end
+    opts.on '--resultset [RESULTSET_PATH]', 'Output a Simplecov-format resultset.' do |path|
+      next unless options[:subjective]
+
+      options[:subjective][:resultset] = path || true
     end
   end
 
@@ -29,12 +52,10 @@ module Minitest # :nodoc:
     require 'minitest/subjective'
 
     add_zeitwerk_hooks
+    configure_resultset_with(options)
     Subjective.start_coverage
-    Subjective::ResultExtensions.prepend_target
-    Subjective::TestExtensions.prepend_target
-    Runnable.runnables
-            .reject { |runnable| [Minitest::Test, Minitest::Spec].include?(runnable) }
-            .each { |runnable| Subjective.record_load_for(runnable) }
+    prepend_targets
+    record_loaded_runnables
     reporter << Subjective::Reporter.new
   end
 end

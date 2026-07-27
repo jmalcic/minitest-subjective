@@ -9,6 +9,11 @@ module Minitest
       @custom_reporter = Minitest::Reporter.new(@output)
     end
 
+    teardown do
+      Subjective.output_resultset = false
+      Subjective.resultset_path = nil
+    end
+
     test 'appends reporter' do
       with_plugin '--subjective' do
         refute_empty Minitest.reporter.reporters.grep(Subjective::Reporter)
@@ -46,6 +51,38 @@ module Minitest
         refute_empty Minitest.reporter.reporters.grep(Subjective::Reporter)
       end
       ENV.delete 'MINITEST_SUBJECTIVE'
+    end
+
+    test 'does not enable resultset output by default' do
+      with_plugin '--subjective' do
+        refute Subjective.output_resultset
+      end
+    end
+
+    test 'enables resultset output when requested' do
+      with_plugin '--subjective', '--resultset' do
+        assert Subjective.output_resultset
+      end
+    end
+
+    test 'keeps the default resultset path when none given' do
+      with_plugin '--subjective', '--resultset' do
+        assert_equal Pathname.pwd / 'coverage' / '.resultset.json', Subjective.resultset_path
+      end
+    end
+
+    test 'configures a custom resultset path' do
+      Pathname.mktmpdir do |dir|
+        with_plugin '--subjective', "--resultset=#{dir.join('custom.json')}" do
+          assert_equal dir.join('custom.json'), Subjective.resultset_path
+        end
+      end
+    end
+
+    test 'ignores resultset flag unless subjective mode is enabled' do
+      with_plugin '--resultset' do
+        refute Subjective.output_resultset
+      end
     end
 
     private
