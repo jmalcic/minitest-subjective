@@ -38,8 +38,10 @@ module Minitest # :nodoc:
 
     cattr_accessor :load_results
     cattr_accessor :baselines
+    cattr_accessor :output_resultset
     @load_results = {}
     @baselines = {}
+    @output_resultset = false
 
     def self.source_paths
       @source_paths ||= Pathname.pwd.glob(%w[lib app src]).select(&:exist?)
@@ -52,6 +54,14 @@ module Minitest # :nodoc:
       end
 
       @source_paths = Pathname.glob(paths)
+    end
+
+    def self.resultset_path
+      @resultset_path ||= Pathname.pwd / 'coverage' / '.resultset.json'
+    end
+
+    def self.resultset_path=(path)
+      @resultset_path = path.nil? ? nil : Pathname.new(path)
     end
 
     def self.covered_project_files

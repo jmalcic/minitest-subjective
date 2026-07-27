@@ -62,6 +62,28 @@ module Minitest
             assert_equal [dir / 'bar.rb', dir / 'foo.rb'], Subjective.all_source_files
           end
         end
+
+        test 'resultset path defaults to Simplecov default' do
+          assert_equal Pathname.pwd / 'coverage' / '.resultset.json', Subjective.resultset_path
+        end
+
+        test 'resultset path can be configured' do
+          Pathname.mktmpdir do |dir|
+            Subjective.resultset_path = dir.join('custom.json').to_s
+
+            assert_equal dir.join('custom.json'), Subjective.resultset_path
+          end
+        end
+
+        test 'output resultset defaults to false' do
+          refute Subjective.output_resultset
+        end
+
+        test 'output resultset can be configured' do
+          Subjective.output_resultset = true
+
+          assert Subjective.output_resultset
+        end
       end
     end
 
@@ -82,6 +104,8 @@ module Minitest
       Subjective.load_results = {}
       Subjective.baselines = {}
       Subjective.source_paths = nil
+      Subjective.resultset_path = nil
+      Subjective.output_resultset = false
     end
 
     test 'has a version number' do
