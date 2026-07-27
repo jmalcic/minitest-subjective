@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'minitest/subjective/resultset_formatter'
+
 module Minitest
   module Subjective
     class Reporter < Minitest::Reporter # :nodoc:
