@@ -106,6 +106,8 @@ module Minitest
       teardown do
         Subjective.load_results = {}
         Subjective.source_paths = nil
+        Subjective.resultset_path = nil
+        Subjective.output_resultset = false
       end
 
       FakeResult = Struct.new(:klass, :coverage_result, :load_result)
@@ -168,6 +170,44 @@ module Minitest
         @reporter.report
 
         assert_match 'Coverage for Minitest::Subjective::ReporterTest::Fake:', @io.string
+      end
+
+      test 'writes the resultset when enabled' do
+        Subjective.output_resultset = true
+
+        Pathname.mktmpdir do |dir|
+          Dir.chdir(dir) do
+            @reporter.results[inquirer.subject_name] = file_result_from(hits: 7)
+            @reporter.report
+
+            assert_equal [inquirer.subject_file],
+                         JSON.parse(File.read('coverage/.resultset.json')).dig(inquirer.subject_name, 'coverage').keys
+          end
+        end
+      end
+
+      test 'does not write the resultset when disabled' do
+        Pathname.mktmpdir do |dir|
+          Dir.chdir(dir) do
+            @reporter.results[inquirer.subject_name] = file_result_from(hits: 7)
+            @reporter.report
+
+            refute_path_exists 'coverage/.resultset.json'
+          end
+        end
+      end
+
+      test 'writes the resultset to the configured path' do
+        Subjective.output_resultset = true
+
+        Pathname.mktmpdir do |dir|
+          Subjective.resultset_path = dir.join('custom.json')
+          @reporter.results[inquirer.subject_name] = file_result_from(hits: 7)
+          @reporter.report
+
+          assert_equal [inquirer.subject_file],
+                       JSON.parse(File.read(dir.join('custom.json'))).dig(inquirer.subject_name, 'coverage').keys
+        end
       end
 
       private

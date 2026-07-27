@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'json'
 require 'minitest/subjective/resultset_formatter'
 
 module Minitest
@@ -24,11 +25,19 @@ module Minitest
           io.puts result.to_s unless result.covered?
         end
 
+        write_resultset
         report_loaded_untested
         report_not_loaded
       end
 
       private
+
+      def write_resultset
+        return unless Subjective.output_resultset
+
+        Subjective.resultset_path.parent.mkpath
+        Subjective.resultset_path.write(JSON.generate(resultset))
+      end
 
       def report_loaded_untested
         return if loaded_untested_paths.empty?
@@ -89,6 +98,15 @@ module Minitest
 
           yield inquirer.subject_name
         end
+      end
+
+      def resultset(at: timestamp)
+        results.select { |_subject_name, result| result.path }
+               .transform_values { |result| { 'coverage' => ResultsetFormatter.new(result).render, 'timestamp' => at } }
+      end
+
+      def timestamp
+        Process.clock_gettime(Process::CLOCK_REALTIME).to_i
       end
     end
   end
