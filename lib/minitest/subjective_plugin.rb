@@ -25,7 +25,7 @@ module Minitest # :nodoc:
 
     def record_loaded_runnables
       Runnable.runnables
-              .reject { |runnable| [Minitest::Test, Minitest::Spec].include?(runnable) }
+              .reject { |runnable| %w[Minitest::Test Minitest::Spec].include?(runnable.name) }
               .each { |runnable| Subjective.record_load_for(runnable) }
     end
 
