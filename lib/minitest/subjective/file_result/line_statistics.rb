@@ -3,12 +3,14 @@
 require 'forwardable'
 require 'minitest/subjective/file_result/line_statistics/line_hits'
 require 'minitest/subjective/file_result/line_statistics/formatting'
+require 'minitest/subjective/file_result/line_statistics/serialization'
 
 module Minitest
   module Subjective
     class FileResult
       class LineStatistics # :nodoc:
         include Formatting
+        include Serialization
 
         extend Forwardable
 

@@ -76,6 +76,10 @@ module Minitest
           refute @range.cover?(@range.end.line.next, @range.start.column, @range.end.column)
         end
 
+        test 'returns start and end coordinates as a flat array' do
+          assert_equal [1, 2, 3, 4], @range.as_json
+        end
+
         test 'can be converted to string for multiple lines' do
           assert_equal '1:2-3:4', @range.to_s
         end

@@ -23,6 +23,10 @@ module Minitest
                                                                                      column_or_start_column, end_column)
         end
 
+        def as_json
+          [start.line, start.column, self.end.line, self.end.column]
+        end
+
         def to_s
           if single_line?
             [start.line, [start.column, self.end.column].join('-')].join(':')

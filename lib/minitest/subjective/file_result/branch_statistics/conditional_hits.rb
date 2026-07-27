@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'json'
+
 module Minitest
   module Subjective
     class FileResult
@@ -24,6 +26,13 @@ module Minitest
             return self unless matches?(other)
 
             self.class.new(label, id, range, branches.zip(other.branches).collect { |current, new| current - new })
+          end
+
+          def key_array = [label, id, *range.as_json]
+
+          def to_json(*args)
+            branches.to_h { |branch| [branch.key_array.to_json, branch.hits] }
+                    .to_json(*args)
           end
 
           def covered?

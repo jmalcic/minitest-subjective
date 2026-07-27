@@ -3,6 +3,7 @@
 require 'forwardable'
 require 'minitest/subjective/file_result/range'
 require 'minitest/subjective/file_result/branch_statistics/formatting'
+require 'minitest/subjective/file_result/branch_statistics/serialization'
 require 'minitest/subjective/file_result/branch_statistics/branch_hits'
 require 'minitest/subjective/file_result/branch_statistics/conditional_hits'
 
@@ -11,6 +12,7 @@ module Minitest
     class FileResult
       class BranchStatistics # :nodoc:
         include Formatting
+        include Serialization
 
         attr_accessor :branches
 

@@ -26,6 +26,8 @@ module Minitest
             self.class.new(label, id, range, hits - other.hits)
           end
 
+          def key_array = [label, id, *range.as_json]
+
           def covered?
             hits.positive?
           end
