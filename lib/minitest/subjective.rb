@@ -5,6 +5,7 @@ require 'forwardable'
 require 'pathname'
 require 'minitest'
 
+require 'minitest/subjective/activation'
 require 'minitest/subjective/version'
 require 'minitest/subjective/case_inquirer'
 require 'minitest/subjective/file_result'
@@ -32,6 +33,8 @@ module Minitest # :nodoc:
       end
     end
 
+    include Activation
+
     def self.cattr_accessor(name) # :nodoc:
       (class << self; self; end).attr_accessor name
     end
@@ -39,19 +42,9 @@ module Minitest # :nodoc:
     cattr_accessor :load_results
     cattr_accessor :baselines
     cattr_accessor :output_resultset
-    cattr_accessor :enabled
     @load_results = {}
     @baselines = {}
     @output_resultset = false
-    @enabled = false
-
-    def self.enable!
-      self.enabled = true
-    end
-
-    def self.enabled?
-      enabled || ENV.key?('MINITEST_SUBJECTIVE') || ARGV.include?('--subjective')
-    end
 
     def self.source_paths
       @source_paths ||= Pathname.pwd.glob(%w[lib app src]).select(&:exist?)
