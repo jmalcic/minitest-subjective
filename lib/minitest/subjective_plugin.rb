@@ -2,6 +2,8 @@
 
 module Minitest # :nodoc:
   class << self
+    BASE_RUNNABLES = %w[Minitest::Test Minitest::Spec].freeze # :nodoc:
+
     private
 
     def add_zeitwerk_hooks
@@ -25,7 +27,7 @@ module Minitest # :nodoc:
 
     def record_loaded_runnables
       Runnable.runnables
-              .reject { |runnable| %w[Minitest::Test Minitest::Spec].include?(runnable.name) }
+              .reject { |runnable| BASE_RUNNABLES.include?(runnable.name) }
               .each { |runnable| Subjective.record_load_for(runnable) }
     end
 
