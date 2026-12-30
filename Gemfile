@@ -14,7 +14,7 @@ gem 'minitest', ENV.fetch('MINITEST_VERSION', '>= 0')
 gem 'minitest-mock'
 gem 'railties', ENV.fetch('RAILS_VERSION', '>= 7.0')
 
-gem 'rubocop', '~> 1.21'
+gem 'rubocop', '~> 1.93'
 
 gem 'rubocop-minitest', '~> 0.39.1', require: false
 gem 'rubocop-performance', '~> 1.25', require: false
