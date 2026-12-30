@@ -7,6 +7,9 @@ on:
 
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   release_check:
     runs-on: ubuntu-latest
@@ -16,9 +19,11 @@ jobs:
       release_source: ${{ steps.release_source.outputs.release_source }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@v1.353.0
         with:
           ruby-version: ruby
           bundler-cache: true
@@ -39,9 +44,11 @@ jobs:
           - '4.1'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@v1.353.0
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
@@ -66,9 +73,11 @@ jobs:
       MINITEST_VERSION: ~> ${{ matrix.minitest }}.0
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@v1.353.0
         with:
           ruby-version: '4.0'
           bundler: latest
