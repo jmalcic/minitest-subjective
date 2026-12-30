@@ -17,7 +17,7 @@ gem 'railties', ENV.fetch('RAILS_VERSION', '>= 7.0')
 gem 'rubocop', '~> 1.21'
 
 gem 'rubocop-minitest', '~> 0.39.1', require: false
-gem 'rubocop-performance', '~> 1.25', require: false
+gem 'rubocop-performance', '~> 1.27', require: false
 gem 'rubocop-rake', '~> 0.7.1', require: false
 
 gem 'zeitwerk', '~> 2.8'
