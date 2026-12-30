@@ -8,7 +8,7 @@ module Minitest
       end
 
       def depends_on?(name)
-        dependencies.any? { _1.name == name }
+        dependencies.any? { it.name == name }
       end
 
       private
@@ -20,7 +20,7 @@ module Minitest
       end
 
       def gemspecs
-        @gemspecs ||= root.glob('*.gemspec').filter_map { Gem::Specification.load(_1.to_s) }
+        @gemspecs ||= root.glob('*.gemspec').filter_map { Gem::Specification.load(it.to_s) }
       end
 
       def gemfile_dependencies

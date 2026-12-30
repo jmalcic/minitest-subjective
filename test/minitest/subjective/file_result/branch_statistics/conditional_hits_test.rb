@@ -39,11 +39,11 @@ module Minitest
           end
 
           test 'does not add hits unless matching label' do
-            assert_hits 2, @conditional_hits + @conditional_hits.dup.tap { _1.label = :else }
+            assert_hits 2, @conditional_hits + @conditional_hits.dup.tap { it.label = :else }
           end
 
           test 'does not add hits unless matching id' do
-            assert_hits 2, @conditional_hits + @conditional_hits.dup.tap { _1.id += 1 }
+            assert_hits 2, @conditional_hits + @conditional_hits.dup.tap { it.id += 1 }
           end
 
           test 'does not add hits unless matching range' do
@@ -68,17 +68,17 @@ module Minitest
           end
 
           test 'does not subtract hits unless matching label' do
-            assert_hits 2, @conditional_hits - @conditional_hits.dup.tap { _1.label = :else }
+            assert_hits 2, @conditional_hits - @conditional_hits.dup.tap { it.label = :else }
           end
 
           test 'does not subtract hits unless matching id' do
-            assert_hits 2, @conditional_hits - @conditional_hits.dup.tap { _1.id += 1 }
+            assert_hits 2, @conditional_hits - @conditional_hits.dup.tap { it.id += 1 }
           end
 
           test 'does not subtract hits unless matching range' do
             assert_hits 2,
                         @conditional_hits - @conditional_hits.dup
-                                                             .tap { _1.range = Range.from_array(@range_array.reverse) }
+                                                             .tap { it.range = Range.from_array(@range_array.reverse) }
           end
 
           test 'returns true if covered' do
@@ -107,7 +107,7 @@ module Minitest
           end
 
           def with_duped_branches_for(hits)
-            yield hits.dup.tap { _1.branches = _1.branches.collect(&:dup) }
+            yield hits.dup.tap { it.branches = it.branches.collect(&:dup) }
           end
         end
       end

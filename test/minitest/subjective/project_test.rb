@@ -44,7 +44,7 @@ module Minitest
       private
 
       def with_gemfile_dependencies(*names, &)
-        Bundler.stub(:definition, FakeDefinition.new(names.map { Gem::Dependency.new(_1) }), &)
+        Bundler.stub(:definition, FakeDefinition.new(names.map { Gem::Dependency.new(it) }), &)
       end
 
       def with_gemspec(dependency)

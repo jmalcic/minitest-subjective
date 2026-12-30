@@ -28,7 +28,7 @@ module Minitest
 
           test 'adds other hits' do
             assert_hits 4, @method_hits + @method_hits
-            assert_hits 3, @method_hits + @method_hits.dup.tap { _1.hits -= 1 }
+            assert_hits 3, @method_hits + @method_hits.dup.tap { it.hits -= 1 }
           end
 
           test 'does not add hits unless other exists' do
@@ -37,7 +37,7 @@ module Minitest
 
           test 'subtracts other hits' do
             assert_hits 0, @method_hits - @method_hits
-            assert_hits 1, @method_hits - @method_hits.dup.tap { _1.hits -= 1 }
+            assert_hits 1, @method_hits - @method_hits.dup.tap { it.hits -= 1 }
           end
 
           test 'does not subtract hits unless other exists' do

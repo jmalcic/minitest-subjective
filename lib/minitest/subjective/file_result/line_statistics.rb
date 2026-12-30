@@ -23,7 +23,7 @@ module Minitest
         end
 
         def initialize(lines = [])
-          @lines = lines.to_h { [_1.line, _1] }
+          @lines = lines.to_h { [it.line, it] }
         end
 
         def +(other)

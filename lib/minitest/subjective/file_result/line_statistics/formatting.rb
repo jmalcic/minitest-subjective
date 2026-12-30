@@ -23,7 +23,7 @@ module Minitest
 
           def hit_count(formatter, line_number)
             formatter.colors.format hits: self[line_number]&.hits do
-              self[line_number]&.then { "(#{_1.hits} hit#{'s' unless _1.hits == 1})" }
+              self[line_number]&.then { "(#{it.hits} hit#{'s' unless it.hits == 1})" }
                                .to_s
                                .rjust(max_hits.to_s.length + 7)
             end

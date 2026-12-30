@@ -117,11 +117,11 @@ module Minitest
       Minitest.reporter = original_reporter
     end
 
-    def with_stubs(&block)
+    def with_stubs(&)
       Subjective::TestExtensions.stub :prepend_target, nil do
         Subjective::ResultExtensions.stub :prepend_target, nil do
           Subjective.stub :start_coverage, nil do
-            Subjective.stub :record_load_for, true, &block
+            Subjective.stub(:record_load_for, true, &)
           end
         end
       end

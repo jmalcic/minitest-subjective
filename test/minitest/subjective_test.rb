@@ -9,7 +9,7 @@ module Minitest
         include Declarative
 
         test 'source paths auto-detects conventional directories' do
-          Dir.stub :exist?, -> { _1.end_with?('/lib') } do
+          Dir.stub :exist?, -> { it.end_with?('/lib') } do
             assert_equal [Pathname.pwd.join('lib')], Subjective.source_paths
           end
         end

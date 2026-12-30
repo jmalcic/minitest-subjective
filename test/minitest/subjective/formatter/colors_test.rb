@@ -95,7 +95,7 @@ module Minitest
         test 'color_for_hits returns gray red or green for nil zero and positive counts' do
           table = { nil => :gray, 0 => :red, 1 => :green, 100 => :green }
 
-          assert_equal(table.values, table.keys.map { @colors.color_for_hits(_1) })
+          assert_equal(table.values, table.keys.map { @colors.color_for_hits(it) })
         end
 
         test 'color_for_hits returns nil for other counts' do
@@ -107,7 +107,7 @@ module Minitest
 
         def sequence(*keys)
           [Colors::CSI,
-           keys.collect { Colors::CODES.fetch(_1) }
+           keys.collect { Colors::CODES.fetch(it) }
                .join(Colors::SEPARATOR),
            Colors::FINAL_BYTE]
             .join

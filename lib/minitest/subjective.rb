@@ -74,7 +74,7 @@ module Minitest # :nodoc:
     end
 
     def self.all_source_files
-      source_paths.collect_concat { _1.glob('**/*.rb') }
+      source_paths.collect_concat { it.glob('**/*.rb') }
     end
 
     def self.start_coverage
@@ -84,7 +84,7 @@ module Minitest # :nodoc:
     end
 
     def self.source_dirs?(dirs)
-      dirs.any? { |dir| Pathname(dir).ascend.any? { source_paths.include?(_1) } }
+      dirs.any? { |dir| Pathname(dir).ascend.any? { source_paths.include?(it) } }
     end
 
     def self.record_autoload_for(klass, path = nil)

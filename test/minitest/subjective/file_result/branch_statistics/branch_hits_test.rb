@@ -20,7 +20,7 @@ module Minitest
 
           test 'adds hits' do
             assert_hits 4, @branch_hits + @branch_hits
-            assert_hits 3, @branch_hits + @branch_hits.dup.tap { _1.hits -= 1 }
+            assert_hits 3, @branch_hits + @branch_hits.dup.tap { it.hits -= 1 }
           end
 
           test 'does not add hits unless other exists' do
@@ -28,20 +28,20 @@ module Minitest
           end
 
           test 'does not add hits unless matching label' do
-            assert_hits 2, @branch_hits + @branch_hits.dup.tap { _1.label = :else }
+            assert_hits 2, @branch_hits + @branch_hits.dup.tap { it.label = :else }
           end
 
           test 'does not add hits unless matching id' do
-            assert_hits 2, @branch_hits + @branch_hits.dup.tap { _1.id += 1 }
+            assert_hits 2, @branch_hits + @branch_hits.dup.tap { it.id += 1 }
           end
 
           test 'does not add hits unless matching range' do
-            assert_hits 2, @branch_hits + @branch_hits.dup.tap { _1.range = Range.from_array(@range_array.reverse) }
+            assert_hits 2, @branch_hits + @branch_hits.dup.tap { it.range = Range.from_array(@range_array.reverse) }
           end
 
           test 'subtracts hits' do
             assert_hits 0, @branch_hits - @branch_hits
-            assert_hits 1, @branch_hits - @branch_hits.dup.tap { _1.hits -= 1 }
+            assert_hits 1, @branch_hits - @branch_hits.dup.tap { it.hits -= 1 }
           end
 
           test 'does not subtract hits unless other exists' do
@@ -49,15 +49,15 @@ module Minitest
           end
 
           test 'does not subtract hits unless matching label' do
-            assert_hits 2, @branch_hits - @branch_hits.dup.tap { _1.label = :else }
+            assert_hits 2, @branch_hits - @branch_hits.dup.tap { it.label = :else }
           end
 
           test 'does not subtract hits unless matching id' do
-            assert_hits 2, @branch_hits - @branch_hits.dup.tap { _1.id += 1 }
+            assert_hits 2, @branch_hits - @branch_hits.dup.tap { it.id += 1 }
           end
 
           test 'does not subtract hits unless matching range' do
-            assert_hits 2, @branch_hits - @branch_hits.dup.tap { _1.range = Range.from_array(@range_array.reverse) }
+            assert_hits 2, @branch_hits - @branch_hits.dup.tap { it.range = Range.from_array(@range_array.reverse) }
           end
 
           test 'returns true if covered' do

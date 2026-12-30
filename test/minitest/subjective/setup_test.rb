@@ -81,14 +81,14 @@ module Minitest
         assert_empty capture_output_of(...).last
       end
 
-      def capture_output_of(script, *args, development_dependency: false)
+      def capture_output_of(script, *, development_dependency: false)
         with_project(development_dependency:) do |dir|
           capture_subprocess_io do
-            system Hash('RUBYOPT' => nil,
+            system(Hash('RUBYOPT' => nil,
                         'MINITEST_SUBJECTIVE' => nil,
                         'BUNDLE_GEMFILE' => File.expand_path('../../../Gemfile', __dir__)),
                    RbConfig.ruby, '-rbundler/setup', '-rcoverage', '-I', File.expand_path('../../../lib', __dir__),
-                   '-e', script, '--', *args, chdir: dir.to_s
+                   '-e', script, '--', *, chdir: dir.to_s)
           end
         end
       end

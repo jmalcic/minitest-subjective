@@ -75,7 +75,7 @@ module Minitest
           system Hash('RUBYOPT' => nil),
                  RbConfig.ruby,
                  '-rbundler/setup',
-                 *Array(preload).compact.collect { "-r#{_1}" },
+                 *Array(preload).compact.collect { "-r#{it}" },
                  '-rminitest/subjective',
                  '-I', File.expand_path('../../../lib', __dir__),
                  '-e', expression

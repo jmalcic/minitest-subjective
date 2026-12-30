@@ -48,12 +48,12 @@ module Minitest
         FileResult::BranchStatistics.from_hash(args) if args
       end
 
-      def line_statistics_from(hash = nil, branches: nil, **options)
-        FileResult::LineStatistics.from_hash(hash || [1], branches: branch_statistics_from(branches), **options)
+      def line_statistics_from(hash = nil, branches: nil, **)
+        FileResult::LineStatistics.from_hash(hash || [1], branches: branch_statistics_from(branches), **)
       end
 
-      def method_statistics_from(hash = nil, branches: nil, **options)
-        FileResult::MethodStatistics.from_hash(hash.to_h, branches: branch_statistics_from(branches), **options)
+      def method_statistics_from(hash = nil, branches: nil, **)
+        FileResult::MethodStatistics.from_hash(hash.to_h, branches: branch_statistics_from(branches), **)
       end
 
       def file_result_from(path, line_statistics = nil, method_statistics = nil, branch_statistics = nil)

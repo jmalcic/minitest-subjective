@@ -12,7 +12,7 @@ module Minitest
           def self.from_pair(key, hits, branches: [])
             klass, name, *range = key
             range = Range.from_array(range)
-            new(klass: klass.name, name:, range:, hits:, branches: branches.filter { range.cover?(_1.range) })
+            new(klass: klass.name, name:, range:, hits:, branches: branches.filter { range.cover?(it.range) })
           end
 
           def +(other)
