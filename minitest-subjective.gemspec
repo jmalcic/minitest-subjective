@@ -10,13 +10,12 @@ Gem::Specification.new do |spec|
 
   spec.summary = 'Test-subject focused coverage for Minitest'
   spec.description = "Test coverage with live awareness of what you're actually trying to test."
-  spec.homepage = 'https://buildingatlas.github.io/minitest-subjective'
+  spec.homepage = 'https://github.com/jmalcic/minitest-subjective'
   spec.license = 'MIT'
   spec.required_ruby_version = '>= 3.4.0'
 
-  spec.metadata['homepage_uri'] = spec.homepage
-  spec.metadata['source_code_uri'] = 'https://github.com/BuildingAtlas/minitest-subjective'
-  spec.metadata['changelog_uri'] = 'https://github.com/BuildingAtlas/minitest-subjective/tree/main/CHANGELOG.md'
+  spec.metadata['source_code_uri'] = spec.homepage
+  spec.metadata['changelog_uri'] = "#{spec.homepage}/releases"
   spec.metadata['rubygems_mfa_required'] = 'true'
 
   # Specify which files should be added to the gem when it is released.
