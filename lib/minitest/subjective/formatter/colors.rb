@@ -37,13 +37,13 @@ module Minitest
           end
         end
 
-        def gray = push :gray
-        def green = push :green
-        def red = push :red
-        def framed = push :framed
-        def encircled = push :encircled
-        def white = push :white
-        def transparent = push :clear
+        def gray = push(:gray)
+        def green = push(:green)
+        def red = push(:red)
+        def framed = push(:framed)
+        def encircled = push(:encircled)
+        def white = push(:white)
+        def transparent = push(:clear)
 
         def clear = pop && (current || sequence(:clear))
         def clear_all = stash && sequence(:clear)
