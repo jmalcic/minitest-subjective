@@ -6,3 +6,6 @@
 /pkg/
 /spec/reports/
 /tmp/
+
+# Lockfile for testing against other Rails versions
+/Gemfile.rails.lock

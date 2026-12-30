@@ -157,6 +157,7 @@ PLATFORMS
 
 DEPENDENCIES
   irb
+  minitest
   minitest-mock
   minitest-subjective!
   railties (>= 7.0)
