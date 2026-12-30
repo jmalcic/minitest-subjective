@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'test_helper'
+require 'json'
 
 module Minitest
   module Subjective
@@ -83,6 +84,14 @@ module Minitest
           test 'returns true if covered' do
             assert_predicate @conditional_hits, :covered?
             refute_predicate @missed_conditional_hits, :covered?
+          end
+
+          test 'returns label, id and range coordinates as a flat array' do
+            assert_equal [:if, 1, *@range_array], @conditional_hits.key_array
+          end
+
+          test 'serializes to a hash of branch key arrays to hit counts' do
+            assert_equal 2, JSON.parse(@conditional_hits.to_json)[@branch_hits.key_array.to_json]
           end
 
           test 'delegates to range' do

@@ -65,6 +65,10 @@ module Minitest
             refute_predicate @missed_branch_hits, :covered?
           end
 
+          test 'returns label, id and range coordinates as a flat array' do
+            assert_equal [:if, 1, *@range_array], @branch_hits.key_array
+          end
+
           test 'delegates to range' do
             assert_respond_to @branch_hits, :starts_at?
             assert_respond_to @branch_hits, :ends_at?

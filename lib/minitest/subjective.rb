@@ -2,6 +2,7 @@
 
 require 'coverage'
 require 'forwardable'
+require 'pathname'
 require 'minitest'
 
 require 'minitest/subjective/version'
@@ -25,6 +26,10 @@ module Minitest # :nodoc:
       def file_result_for(path)
         FileResult.from_result(path, coverage.peek_result[path].to_h)
       end
+
+      def result_files
+        Pathname.glob(coverage.peek_result.keys)
+      end
     end
 
     def self.cattr_accessor(name) # :nodoc:
@@ -33,8 +38,41 @@ module Minitest # :nodoc:
 
     cattr_accessor :load_results
     cattr_accessor :baselines
+    cattr_accessor :output_resultset
     @load_results = {}
     @baselines = {}
+    @output_resultset = false
+
+    def self.source_paths
+      @source_paths ||= Pathname.pwd.glob(%w[lib app src]).select(&:exist?)
+    end
+
+    def self.source_paths=(paths)
+      if paths.nil?
+        @source_paths = nil
+        return
+      end
+
+      @source_paths = Pathname.glob(paths)
+    end
+
+    def self.resultset_path
+      @resultset_path ||= Pathname.pwd / 'coverage' / '.resultset.json'
+    end
+
+    def self.resultset_path=(path)
+      @resultset_path = path.nil? ? nil : Pathname.new(path)
+    end
+
+    def self.covered_project_files
+      return [] unless coverage.running?
+
+      all_source_files & result_files
+    end
+
+    def self.all_source_files
+      source_paths.collect_concat { _1.glob('**/*.rb') }
+    end
 
     def self.start_coverage
       coverage.start(:all) unless coverage.running?
