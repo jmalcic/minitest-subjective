@@ -43,6 +43,24 @@ module Minitest
           assert_mock @mock
         end
 
+        test 'covered project files includes files loaded before coverage started' do
+          Pathname.mktmpdir do |dir|
+            dir.join('preloaded.rb').write('')
+            require dir.join('preloaded.rb').to_s
+
+            @mock.expect :running?, true
+            @mock.expect :peek_result, {}
+
+            Subjective.source_paths = [dir.to_s]
+
+            Subjective.stub :coverage, @mock do
+              assert_equal [dir.join('preloaded.rb')], Subjective.covered_project_files
+            end
+          end
+
+          assert_mock @mock
+        end
+
         test 'covered project files empty when coverage is not running' do
           @mock.expect :running?, false
 
@@ -106,6 +124,7 @@ module Minitest
       Subjective.source_paths = nil
       Subjective.resultset_path = nil
       Subjective.output_resultset = false
+      Subjective.enabled = false
     end
 
     test 'has a version number' do
@@ -113,6 +132,7 @@ module Minitest
     end
 
     test 'starts coverage' do
+      Subjective.enabled = true
       @mock.expect :start, nil, [:all]
       @mock.expect :running?, false
       Subjective.stub :coverage, @mock do
@@ -122,7 +142,17 @@ module Minitest
       assert_mock @mock
     end
 
+    test 'does not start coverage unless enabled' do
+      @mock.expect :running?, false
+      Subjective.stub :coverage, @mock do
+        Subjective.start_coverage
+      end
+
+      assert_raises(MockExpectationError) { @mock.verify }
+    end
+
     test 'does not start coverage if running' do
+      Subjective.enabled = true
       @mock.expect :running?, true
       Subjective.stub :coverage, @mock do
         Subjective.start_coverage

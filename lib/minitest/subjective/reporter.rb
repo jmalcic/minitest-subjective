@@ -22,7 +22,7 @@ module Minitest
           io.puts
           io.puts "Coverage for #{subject_name}:"
           io.puts coverage_headline_for(result)
-          io.puts result.to_s unless result.covered?
+          io.puts result.to_s if result.covered? == false
         end
 
         write_resultset
@@ -72,8 +72,10 @@ module Minitest
       end
 
       def coverage_headline_for(result)
-        colors.format result.covered? ? :green : :red do
-          result.covered? ? 'All covered!' : 'Coverage missing!'
+        case result.covered?
+        when true then colors.format(:green) { 'All covered!' }
+        when false then colors.format(:red) { 'Coverage missing!' }
+        when nil then colors.format(:gray) { 'Not measured!' }
         end
       end
 
@@ -101,7 +103,7 @@ module Minitest
       end
 
       def resultset(at: timestamp)
-        results.select { |_subject_name, result| result.path }
+        results.select { |_subject_name, result| result.path && result.measured? }
                .transform_values { |result| { 'coverage' => ResultsetFormatter.new(result).render, 'timestamp' => at } }
       end
 

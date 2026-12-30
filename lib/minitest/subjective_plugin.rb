@@ -40,6 +40,8 @@ module Minitest # :nodoc:
   def self.plugin_subjective_options(opts, options)
     opts.on '--subjective', 'Collect focused coverage for the test subjects.' do
       options[:subjective] ||= {}
+      require 'minitest/subjective'
+      Subjective.enable!
     end
     opts.on '--resultset [RESULTSET_PATH]', 'Output a Simplecov-format resultset.' do |path|
       next unless options[:subjective]

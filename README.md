@@ -31,28 +31,54 @@ bundle add minitest-subjective
 
 ## Usage
 
-If you use Zeitwerk (e.g. through Rails), loading will happen after coverage is started by the plugin.
+### Rails
 
-If you don't use Zeitwerk and load eagerly, you need to add this to the top of your test helper, before
-requiring your own files. This is because the plugin would otherwise start coverage after files are loaded (too late).
+Run your tests with the `--subjective` flag:
+
+```bash
+rails test --subjective
+```
+
+To run particular tests, set `MINITEST_SUBJECTIVE=1` instead:
+
+```bash
+MINITEST_SUBJECTIVE=1 rails test test/models/user_test.rb
+```
+
+The flag fails with `invalid option` here if you're using Rails 8.1 or later with Minitest 6.
+
+### Without Rails
+
+Add this to the top of your test helper, before requiring your own code:
 
 ```ruby
 require 'minitest/subjective/setup'
 ```
 
-Then simply run your tests with the `--subjective` flag.
+Then run your tests with the `--subjective` flag:
 
 ```bash
 minitest --subjective
 ```
 
-Or when using Rails:
+If you can't easily pass the flag, such as when using Rake, set `MINITEST_SUBJECTIVE=1` instead:
 
 ```bash
-rails t --subjective
+MINITEST_SUBJECTIVE=1 rake test
 ```
 
-If you can't easily pass the flag, you can set `MINITEST_SUBJECTIVE=1` instead, such as when running directly with Rake.
+### Files that aren't measured
+
+Files are reported as "Not measured!" if they were loaded before coverage started. This is normal for the main file of a
+Rails engine, or of a gem that uses Zeitwerk, because that file has to load first. If you see it for other files, check
+that the setup file is required before your own code.
+
+If you have Zeitwerk as a dependency but don't use it to load your own code, you also need to start coverage yourself:
+
+```ruby
+require 'minitest/subjective/setup'
+Minitest::Subjective.start_coverage
+```
 
 ## Development
 

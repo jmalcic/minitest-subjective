@@ -24,11 +24,11 @@ module Minitest # :nodoc:
       end
 
       def file_result_for(path)
-        FileResult.from_result(path, coverage.peek_result[path].to_h)
+        FileResult.from_result(path, coverage.peek_result[path])
       end
 
       def result_files
-        Pathname.glob(coverage.peek_result.keys)
+        Pathname.glob(coverage.peek_result.keys | $LOADED_FEATURES)
       end
     end
 
@@ -39,9 +39,19 @@ module Minitest # :nodoc:
     cattr_accessor :load_results
     cattr_accessor :baselines
     cattr_accessor :output_resultset
+    cattr_accessor :enabled
     @load_results = {}
     @baselines = {}
     @output_resultset = false
+    @enabled = false
+
+    def self.enable!
+      self.enabled = true
+    end
+
+    def self.enabled?
+      enabled || ENV.key?('MINITEST_SUBJECTIVE') || ARGV.include?('--subjective')
+    end
 
     def self.source_paths
       @source_paths ||= Pathname.pwd.glob(%w[lib app src]).select(&:exist?)
@@ -75,7 +85,13 @@ module Minitest # :nodoc:
     end
 
     def self.start_coverage
+      return unless enabled?
+
       coverage.start(:all) unless coverage.running?
+    end
+
+    def self.source_dirs?(dirs)
+      dirs.any? { |dir| Pathname(dir).ascend.any? { source_paths.include?(_1) } }
     end
 
     def self.record_autoload_for(klass, path = nil)
@@ -111,3 +127,5 @@ module Minitest # :nodoc:
 end
 
 Minitest.load :subjective if Minitest.respond_to?(:load) && !Minitest.respond_to?(:plugin_subjective_init)
+
+require 'minitest/subjective/railtie' if defined?(Rails::Railtie)

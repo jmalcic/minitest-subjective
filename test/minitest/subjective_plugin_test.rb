@@ -12,6 +12,7 @@ module Minitest
     teardown do
       Subjective.output_resultset = false
       Subjective.resultset_path = nil
+      Subjective.instance_variable_set(:@enabled, false)
     end
 
     test 'appends reporter' do
@@ -51,6 +52,18 @@ module Minitest
         refute_empty Minitest.reporter.reporters.grep(Subjective::Reporter)
       end
       ENV.delete 'MINITEST_SUBJECTIVE'
+    end
+
+    test 'enables subjective mode as soon as the flag is parsed' do
+      Minitest.process_args(%w[--subjective])
+
+      assert_predicate Subjective, :enabled?
+    end
+
+    test 'does not enable subjective mode without the flag' do
+      Minitest.process_args([])
+
+      refute_predicate Subjective, :enabled?
     end
 
     test 'does not enable resultset output by default' do

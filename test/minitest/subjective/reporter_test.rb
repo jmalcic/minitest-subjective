@@ -94,7 +94,34 @@ module Minitest
         end
       end
 
+      module Unmeasured
+        module Tests
+          include Declarative
+
+          test 'reports files that were never measured instead of calling them covered' do
+            @reporter.results[inquirer.subject_name] = Subjective::FileResult.from_result(inquirer.subject_file, nil)
+            @reporter.report
+
+            assert_match 'Not measured!', @io.string
+            refute_match 'All covered!', @io.string
+          end
+
+          test 'omits never-measured files from the resultset' do
+            Subjective.output_resultset = true
+
+            Pathname.mktmpdir do |dir|
+              Subjective.resultset_path = dir.join('custom.json')
+              @reporter.results[inquirer.subject_name] = Subjective::FileResult.from_result(inquirer.subject_file, nil)
+              @reporter.report
+
+              assert_empty JSON.parse(File.read(dir.join('custom.json')))
+            end
+          end
+        end
+      end
+
       include Uncovered::Tests
+      include Unmeasured::Tests
 
       setup do
         @io = StringIO.new
