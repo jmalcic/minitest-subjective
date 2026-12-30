@@ -94,9 +94,10 @@ To release a new version, update the version number in `version.rb`, run `bundle
 ## Contributing
 
 Bug reports and pull requests are welcome on GitHub at https://github.com/jmalcic/minitest-subjective.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get started.
 Please report security vulnerabilities privately instead, as described in the [security policy](SECURITY.md).
 This project is intended to be a safe, welcoming space for collaboration,
-and contributors are expected to adhere to the [Ruby code of conduct](https://www.ruby-lang.org/en/conduct/).
+and contributors are expected to adhere to the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
@@ -105,4 +106,4 @@ The gem is available as open source under the terms of the [MIT License](https:/
 ## Code of Conduct
 
 Everyone interacting in the Minitest::Subjective project's codebases, issue trackers, chat rooms and mailing lists
-is expected to follow the [code of conduct](https://www.ruby-lang.org/en/conduct/).
+is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).

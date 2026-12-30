@@ -1,0 +1,84 @@
+name: Bug report
+description: Something in Minitest::Subjective isn't working as expected.
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+
+        **Security vulnerabilities** shouldn't be reported here. Please use
+        [private vulnerability reporting](https://github.com/jmalcic/minitest-subjective/security/advisories/new)
+        instead (see [SECURITY.md](https://github.com/jmalcic/minitest-subjective/blob/main/SECURITY.md)).
+
+        If files are reported as "Not measured!", check
+        [the README](https://github.com/jmalcic/minitest-subjective#files-that-arent-measured) first, as this is
+        expected for some files.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: |
+        What you did, what you expected to happen, and what happened instead. If the coverage is wrong, say which lines,
+        branches or methods should have been reported differently.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The smallest setup that shows the problem, e.g. a class, its test, and how you run it.
+      placeholder: |
+        1. Define `Widget` in `app/models/widget.rb`
+        2. Test it in `test/models/widget_test.rb`
+        3. Run `rails test --subjective`
+        4. ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The coverage reported, and any errors or backtraces.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Minitest::Subjective version
+      description: The output of `bundle exec gem list minitest-subjective` from your project's directory.
+      placeholder: minitest-subjective (x.y.z)
+    validations:
+      required: true
+  - type: input
+    id: ruby-version
+    attributes:
+      label: Ruby version
+      placeholder: 3.4.1
+    validations:
+      required: true
+  - type: input
+    id: minitest-version
+    attributes:
+      label: Minitest version
+      placeholder: 6.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: How are you using Minitest::Subjective?
+      options:
+        - Rails application
+        - Rails engine
+        - Without Rails, with Zeitwerk
+        - Without Rails or Zeitwerk
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: |
+        Other versions (Rails, Zeitwerk), whether you use the `--subjective` flag or `MINITEST_SUBJECTIVE`, whether you
+        run tests in parallel, other coverage tools such as SimpleCov, and so on.
