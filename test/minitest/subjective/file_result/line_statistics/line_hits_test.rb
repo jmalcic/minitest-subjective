@@ -26,7 +26,7 @@ module Minitest
 
           test 'adds hits' do
             assert_hits 4, @line_hits + @line_hits
-            assert_hits 3, @line_hits + @line_hits.dup.tap { _1.hits -= 1 }
+            assert_hits 3, @line_hits + @line_hits.dup.tap { it.hits -= 1 }
           end
 
           test 'does not add hits unless other exists' do
@@ -34,12 +34,12 @@ module Minitest
           end
 
           test 'does not add hits unless matching line' do
-            assert_hits 2, @line_hits + @line_hits.dup.tap { _1.line += 1 }
+            assert_hits 2, @line_hits + @line_hits.dup.tap { it.line += 1 }
           end
 
           test 'subtracts hits' do
             assert_hits 0, @line_hits - @line_hits
-            assert_hits 1, @line_hits - @line_hits.dup.tap { _1.hits -= 1 }
+            assert_hits 1, @line_hits - @line_hits.dup.tap { it.hits -= 1 }
           end
 
           test 'does not subtract hits unless other exists' do
@@ -47,7 +47,7 @@ module Minitest
           end
 
           test 'does not subtract hits unless matching line' do
-            assert_hits 2, @line_hits - @line_hits.dup.tap { _1.line += 1 }
+            assert_hits 2, @line_hits - @line_hits.dup.tap { it.line += 1 }
           end
 
           test 'returns true if covered' do

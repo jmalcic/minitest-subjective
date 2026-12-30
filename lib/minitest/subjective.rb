@@ -5,6 +5,7 @@ require 'forwardable'
 require 'pathname'
 require 'minitest'
 
+require 'minitest/subjective/activation'
 require 'minitest/subjective/version'
 require 'minitest/subjective/case_inquirer'
 require 'minitest/subjective/file_result'
@@ -24,13 +25,15 @@ module Minitest # :nodoc:
       end
 
       def file_result_for(path)
-        FileResult.from_result(path, coverage.peek_result[path].to_h)
+        FileResult.from_result(path, coverage.peek_result[path])
       end
 
       def result_files
-        Pathname.glob(coverage.peek_result.keys)
+        Pathname.glob(coverage.peek_result.keys | $LOADED_FEATURES)
       end
     end
+
+    include Activation
 
     def self.cattr_accessor(name) # :nodoc:
       (class << self; self; end).attr_accessor name
@@ -71,11 +74,17 @@ module Minitest # :nodoc:
     end
 
     def self.all_source_files
-      source_paths.collect_concat { _1.glob('**/*.rb') }
+      source_paths.collect_concat { it.glob('**/*.rb') }
     end
 
     def self.start_coverage
+      return unless enabled?
+
       coverage.start(:all) unless coverage.running?
+    end
+
+    def self.source_dirs?(dirs)
+      dirs.any? { |dir| Pathname(dir).ascend.any? { source_paths.include?(it) } }
     end
 
     def self.record_autoload_for(klass, path = nil)
@@ -111,3 +120,5 @@ module Minitest # :nodoc:
 end
 
 Minitest.load :subjective if Minitest.respond_to?(:load) && !Minitest.respond_to?(:plugin_subjective_init)
+
+require 'minitest/subjective/railtie' if defined?(Rails::Railtie)

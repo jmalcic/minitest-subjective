@@ -48,7 +48,7 @@ module Minitest
           private
 
           def assert_formatted(exp, line, hits)
-            assert_equal(exp, format_statistics(line, hits).then { "<root>#{_1}</root>" })
+            assert_equal(exp, format_statistics(line, hits).then { "<root>#{it}</root>" })
           end
 
           def format_statistics(line, hits)

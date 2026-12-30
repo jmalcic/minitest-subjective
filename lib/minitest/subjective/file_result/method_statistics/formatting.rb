@@ -12,12 +12,12 @@ module Minitest
           private
 
           def branches_or_line(line, line_number, &)
-            self[line_number]&.then { _1.branches.branches.any? ? yield(_1.branches) : line } || line
+            self[line_number]&.then { it.branches.branches.any? ? yield(it.branches) : line } || line
           end
 
           def hit_count(formatter, line_number)
             formatter.colors.format hits: find_by_index(line_number)&.hits do
-              find_by_index(line_number)&.then { "(#{_1.hits} hit#{'s' unless _1.hits == 1})" }
+              find_by_index(line_number)&.then { "(#{it.hits} hit#{'s' unless it.hits == 1})" }
                                         .to_s
                                         .rjust(max_hits.to_s.length + 7)
             end

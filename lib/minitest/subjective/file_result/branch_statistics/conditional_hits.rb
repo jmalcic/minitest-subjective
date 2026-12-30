@@ -13,7 +13,7 @@ module Minitest
 
           def self.from_pair(key, branches)
             label, id, *range = key
-            new(label:, id:, range: Range.from_array(range), branches: branches.collect { BranchHits.from_pair(*_1) })
+            new(label:, id:, range: Range.from_array(range), branches: branches.collect { BranchHits.from_pair(*it) })
           end
 
           def +(other)
@@ -30,9 +30,9 @@ module Minitest
 
           def key_array = [label, id, *range.as_json]
 
-          def to_json(*args)
+          def to_json(*)
             branches.to_h { |branch| [branch.key_array.to_json, branch.hits] }
-                    .to_json(*args)
+                    .to_json(*)
           end
 
           def covered?

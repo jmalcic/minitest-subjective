@@ -55,23 +55,23 @@ module Minitest
           end
 
           def conditionals_for_line(line_number)
-            @branches.filter { _1.cover?(line_number) }
+            @branches.filter { it.cover?(line_number) }
           end
 
           def conditionals_starting_at_position(line_number, column)
-            @branches.filter { _1.starts_at?(line_number, column) }
+            @branches.filter { it.starts_at?(line_number, column) }
           end
 
           def conditionals_ending_at_position(line_number, column)
-            @branches.filter { _1.ends_at?(line_number, column) }
+            @branches.filter { it.ends_at?(line_number, column) }
           end
 
           def branches_starting_at_position(line_number, column)
-            @branches.flat_map(&:branches).filter { _1.starts_at?(line_number, column) }
+            @branches.flat_map(&:branches).filter { it.starts_at?(line_number, column) }
           end
 
           def branches_ending_at_position(line_number, column)
-            @branches.flat_map(&:branches).filter { _1.ends_at?(line_number, column) }
+            @branches.flat_map(&:branches).filter { it.ends_at?(line_number, column) }
           end
 
           def hit_count(branch)

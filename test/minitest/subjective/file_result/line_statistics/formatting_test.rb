@@ -38,7 +38,7 @@ module Minitest
           end
 
           test 'line number is padded to the width of count' do
-            @line_hits = (2..121).map { LineHits.from_pair(_1, 0) }
+            @line_hits = (2..121).map { LineHits.from_pair(it, 0) }
 
             assert_formatted <<~XML.chomp, %w[x]
               <line><gray>  1</gray> <hits count="">        </hits> <line-content number="1">x</line-content></line>
@@ -59,7 +59,7 @@ module Minitest
 
           def assert_formatted(exp, line)
             assert_equal exp,
-                         format(line).collect { "<line>#{_1}</line>" }
+                         format(line).collect { "<line>#{it}</line>" }
                                      .join("\n")
           end
 

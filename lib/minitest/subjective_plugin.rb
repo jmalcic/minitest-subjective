@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'minitest/subjective/activation'
+
 module Minitest # :nodoc:
   class << self
     BASE_RUNNABLES = %w[Minitest::Test Minitest::Spec].freeze # :nodoc:
@@ -37,9 +39,14 @@ module Minitest # :nodoc:
     end
   end
 
+  module Subjective
+    include Activation
+  end
+
   def self.plugin_subjective_options(opts, options)
     opts.on '--subjective', 'Collect focused coverage for the test subjects.' do
       options[:subjective] ||= {}
+      Subjective.enable!
     end
     opts.on '--resultset [RESULTSET_PATH]', 'Output a Simplecov-format resultset.' do |path|
       next unless options[:subjective]
@@ -49,7 +56,7 @@ module Minitest # :nodoc:
   end
 
   def self.plugin_subjective_init(options)
-    return unless options[:subjective] || ENV['MINITEST_SUBJECTIVE']
+    return unless Subjective.enabled?
 
     require 'minitest/subjective'
 

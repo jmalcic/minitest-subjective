@@ -61,7 +61,7 @@ module Minitest
 
         test 'filters branches' do
           assert_equal @branch_statistics, @branch_statistics.filter(&:covered?)
-          assert_empty @branch_statistics.filter { _1.label == :else }
+          assert_empty @branch_statistics.filter { it.label == :else }
                                          .branches
         end
 
@@ -88,7 +88,7 @@ module Minitest
         def with_duped_branches_for(branch_statistics)
           branch_statistics.dup.tap do |statistics|
             statistics.branches = statistics.branches.collect(&:dup)
-            statistics.branches.each { _1.branches = _1.branches.collect(&:dup) }
+            statistics.branches.each { it.branches = it.branches.collect(&:dup) }
             yield statistics
           end
         end

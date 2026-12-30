@@ -5,6 +5,7 @@ require 'minitest/subjective'
 require 'minitest/mock'
 require 'minitest/autorun'
 require 'tmpdir'
+require 'pathname'
 
 module Minitest
   module Declarative

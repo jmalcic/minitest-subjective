@@ -5,9 +5,9 @@ module Minitest
     class FileResult
       class BranchStatistics
         module Serialization # :nodoc:
-          def to_json(*args)
+          def to_json(*)
             branches.to_h { |conditional| [conditional.key_array.to_json, conditional] }
-                    .to_json(*args)
+                    .to_json(*)
           end
         end
       end

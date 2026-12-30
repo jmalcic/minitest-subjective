@@ -8,7 +8,11 @@ gemspec
 gem 'irb'
 gem 'rake', '~> 13.0'
 
+# Test against other Rails and Minitest versions with a separate lockfile, e.g.
+#   BUNDLE_LOCKFILE=Gemfile.rails.lock RAILS_VERSION='~> 7.1.0' MINITEST_VERSION='~> 5.0' bundle exec rake test
+gem 'minitest', ENV.fetch('MINITEST_VERSION', '>= 0')
 gem 'minitest-mock'
+gem 'railties', ENV.fetch('RAILS_VERSION', '>= 7.0')
 
 gem 'rubocop', '~> 1.21'
 

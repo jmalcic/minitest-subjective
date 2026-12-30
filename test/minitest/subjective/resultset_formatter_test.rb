@@ -41,14 +41,14 @@ module Minitest
 
       private
 
-      def with_rendered(content, **options)
+      def with_rendered(content, **)
         with_file(content) do |path|
-          yield parsed_serialized_resultset_for(path, **options)[path]
+          yield parsed_serialized_resultset_for(path, **)[path]
         end
       end
 
-      def parsed_serialized_resultset_for(path, **options)
-        JSON.parse(JSON.generate(ResultsetFormatter.new(file_result_for(path, **options)).render))
+      def parsed_serialized_resultset_for(path, **)
+        JSON.parse(JSON.generate(ResultsetFormatter.new(file_result_for(path, **)).render))
       end
 
       def file_result_for(path, branch_statistics: @branch_statistics)

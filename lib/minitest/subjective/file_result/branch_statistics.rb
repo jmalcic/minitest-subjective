@@ -37,7 +37,7 @@ module Minitest
         end
 
         def [](index)
-          branches.filter { _1.cover?(index) }
+          branches.filter { it.cover?(index) }
         end
 
         def filter(&)

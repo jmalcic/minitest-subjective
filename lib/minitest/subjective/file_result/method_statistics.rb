@@ -24,13 +24,13 @@ module Minitest
         def +(other)
           return self unless other
 
-          self.class.new(method_hits.collect { _1 + other.find_by(klass: _1.klass, name: _1.name, range: _1.range) })
+          self.class.new(method_hits.collect { it + other.find_by(klass: it.klass, name: it.name, range: it.range) })
         end
 
         def -(other)
           return self unless other
 
-          self.class.new(method_hits.collect { _1 - other.find_by(klass: _1.klass, name: _1.name, range: _1.range) })
+          self.class.new(method_hits.collect { it - other.find_by(klass: it.klass, name: it.name, range: it.range) })
         end
 
         def find_by(**options)
@@ -42,11 +42,11 @@ module Minitest
         end
 
         def [](index)
-          method_hits.find { _1.cover?(index) } if index
+          method_hits.find { it.cover?(index) } if index
         end
 
         def find_by_index(index)
-          method_hits.find { _1.starts_at?(index) } if index
+          method_hits.find { it.starts_at?(index) } if index
         end
 
         def covered?

@@ -71,7 +71,7 @@ module Minitest
           private
 
           def assert_formatted(exp, line, line_number, proc = nil)
-            assert_equal(exp, format(line, line_number, &proc).then { "<method>#{_1}</method>" })
+            assert_equal(exp, format(line, line_number, &proc).then { "<method>#{it}</method>" })
           end
 
           def format(line, line_number, &)
